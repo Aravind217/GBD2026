@@ -3,15 +3,15 @@ const CONFIG = {
   nickname: "Sunshine",
   from: "Your favourite human",
   quiz: [ // "correct" counts from 0 (0 = first answer)
-    { q: "Who said “I love you” first?", a: ["Me", "You", "The dog next door"], correct: 0,
-      oops: "History is being rewritten. Try again." },
-    { q: "What do you say when you're “not hungry”?", a: ["I'm full", "One bite of yours", "Nothing"], correct: 1,
+    { q: "What's the most iconic moment of us being miles apart?", a: ["Watching the same thing while trying to sync '3... 2... 1... play!'", "Fighting Always", "Butchering Sleep cycle"], correct: 0,
+      oops: "I think this is not" },
+    { q: "Once we finally meet in person, what is the chef's special on the menu I've been threatening you with?”?", a: ["Kothu Parotta", "Fried Frog Legs", "Traditional meals"], correct: 1,
       oops: "My missing fries disagree." },
-    { q: "Who is right in our arguments?", a: ["Him", "Nobody", "Me, obviously"], correct: 2,
-      oops: "Brave answer. Wrong, but brave." }
+    { q: "Whos the yapper", a: ["Him", "Nobody", "Gangges, obviously"], correct: 2,
+      oops: "You know you are lying" }
   ],
   gifts: [ // photo: "" shows the emoji. Or use a file name like "gift1.jpg"
-    { icon: "🎀", photo: "", tease: "Something you mentioned once and thought I forgot." },
+    { icon: "🎀", photo: "", tease: "A ." },
     { icon: "✨", photo: "", tease: "It's small. Don't let that fool you." },
     { icon: "🍰", photo: "", tease: "This one can't be wrapped. Keep your evening free." }
   ],
