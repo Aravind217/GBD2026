@@ -11,7 +11,7 @@ const CONFIG = {
       oops: "You know you are lying" }
   ],
   gifts: [ // photo: "" shows the emoji. Or use a file name like "gift1.jpg"
-    { icon: "🎀", photo: "iem.jpg", tease: "Got you these IEMs because you actually care about music, not just playing it in the background. I wanted you to hear your favorite songs properly. Put them on and enjoy it." },
+    { icon: "🎀", photo: "iem.png", tease: "Got you these IEMs because you actually care about music, not just playing it in the background. I wanted you to hear your favorite songs properly. Put them on and enjoy it." },
     { icon: "✨", photo: "", tease: "It's small. Don't let that fool you." },
     { icon: "🍰", photo: "", tease: "This one can't be wrapped. Keep your evening free." }
   ],
