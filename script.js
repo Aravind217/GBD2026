@@ -47,19 +47,21 @@ music.onclick = () => {
   music.textContent = song.paused ? "Play music" : "Pause music";
 };
 
-// 2. Runaway button: dodges twice, then gives in
+// 2. Runaway button: dodges 5 times, then gives in
 const claim = $("claim");
+const MAX_DODGES = 5;
 let dodges = 0, lastDodge = 0;
 function dodge() {
   const x = Math.min(110, innerWidth * 0.25);
-  claim.style.transform = dodges === 0 ? `translate(${x}px, 90px)` : `translate(${-x}px, -40px)`;
-  $("taunt").textContent = ["Too slow!", "Okay, okay. One more try."][dodges];
+  const spots = [[x, 90], [-x, -40], [x, -60], [-x, 100], [0, 140]];
+  claim.style.transform = `translate(${spots[dodges][0]}px, ${spots[dodges][1]}px)`;
+  $("taunt").textContent = ["Too slow!", "Nope, not there.", "Still trying?", "You really want it, huh?", "Okay, okay. One more try."][dodges];
   dodges++;
   lastDodge = Date.now();
 }
-claim.onpointerenter = e => { if (e.pointerType === "mouse" && dodges < 2) dodge(); };
+claim.onpointerenter = e => { if (e.pointerType === "mouse" && dodges < MAX_DODGES) dodge(); };
 claim.onclick = () => {
-  if (dodges < 2) return dodge();
+  if (dodges < MAX_DODGES) return dodge();
   if (Date.now() - lastDodge < 300) return;
   show("s3");
   ask(0);
