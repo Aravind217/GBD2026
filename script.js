@@ -1,0 +1,132 @@
+// ========== EDIT THIS: everything personal is here ==========
+const CONFIG = {
+  nickname: "Sunshine",
+  from: "Your favourite human",
+  quiz: [ // "correct" counts from 0 (0 = first answer)
+    { q: "Who said “I love you” first?", a: ["Me", "You", "The dog next door"], correct: 0,
+      oops: "History is being rewritten. Try again." },
+    { q: "What do you say when you're “not hungry”?", a: ["I'm full", "One bite of yours", "Nothing"], correct: 1,
+      oops: "My missing fries disagree." },
+    { q: "Who is right in our arguments?", a: ["Him", "Nobody", "Me, obviously"], correct: 2,
+      oops: "Brave answer. Wrong, but brave." }
+  ],
+  gifts: [ // photo: "" shows the emoji. Or use a file name like "gift1.jpg"
+    { icon: "🎀", photo: "", tease: "Something you mentioned once and thought I forgot." },
+    { icon: "✨", photo: "", tease: "It's small. Don't let that fool you." },
+    { icon: "🍰", photo: "", tease: "This one can't be wrapped. Keep your evening free." }
+  ],
+  letter: [ // one line in quotes = one paragraph
+    "Happy birthday. Replace this with a memory only the two of you know.",
+    "Then say one thing she does that you never want her to stop doing.",
+    "End with something you want to do together this year."
+  ]
+};
+// ============================================================
+
+const $ = id => document.getElementById(id);
+const song = $("song"), music = $("music");
+
+function show(id) {
+  document.querySelectorAll("section").forEach(s => s.hidden = s.id !== id);
+  scrollTo(0, 0);
+}
+function boom() {
+  if (window.confetti) confetti({ particleCount: 160, spread: 90, origin: { y: 0.6 }, disableForReducedMotion: true });
+}
+
+$("hello").textContent = `For you, ${CONFIG.nickname}`;
+
+// 1. Envelope (music must start from a tap)
+$("envelope").onclick = () => {
+  $("envelope").classList.add("open");
+  song.play().then(() => music.hidden = false).catch(() => {}); // no MP3 = no button
+  setTimeout(() => show("s2"), 800);
+};
+music.onclick = () => {
+  if (song.paused) song.play(); else song.pause();
+  music.textContent = song.paused ? "Play music" : "Pause music";
+};
+
+// 2. Runaway button: dodges twice, then gives in
+const claim = $("claim");
+let dodges = 0, lastDodge = 0;
+function dodge() {
+  const x = Math.min(110, innerWidth * 0.25);
+  claim.style.transform = dodges === 0 ? `translate(${x}px, 90px)` : `translate(${-x}px, -40px)`;
+  $("taunt").textContent = ["Too slow!", "Okay, okay. One more try."][dodges];
+  dodges++;
+  lastDodge = Date.now();
+}
+claim.onpointerenter = e => { if (e.pointerType === "mouse" && dodges < 2) dodge(); };
+claim.onclick = () => {
+  if (dodges < 2) return dodge();
+  if (Date.now() - lastDodge < 300) return;
+  show("s3");
+  ask(0);
+};
+
+// 3. Quiz
+function ask(i) {
+  const item = CONFIG.quiz[i];
+  $("count").textContent = `Question ${i + 1} of ${CONFIG.quiz.length}`;
+  $("question").textContent = item.q;
+  $("reaction").textContent = "";
+  $("answers").replaceChildren(...item.a.map((text, n) => {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.onclick = () => {
+      if (n !== item.correct) {
+        b.classList.add("wrong");
+        $("reaction").textContent = item.oops;
+        return;
+      }
+      $("answers").querySelectorAll("button").forEach(x => x.disabled = true);
+      $("reaction").textContent = "Correct! ♥";
+      setTimeout(() => i + 1 < CONFIG.quiz.length ? ask(i + 1) : show("s4"), 900);
+    };
+    return b;
+  }));
+}
+
+// 4. Gifts
+let opened = 0;
+CONFIG.gifts.forEach((g, i) => {
+  const box = document.createElement("button");
+  box.className = "gift";
+  box.textContent = "🎁";
+  box.setAttribute("aria-label", `Unwrap gift ${i + 1}`);
+  box.onclick = () => {
+    if (box.classList.contains("open")) return;
+    box.classList.add("open");
+    box.removeAttribute("aria-label");
+    const visual = document.createElement(g.photo ? "img" : "b");
+    if (g.photo) { visual.src = g.photo; visual.alt = ""; } else visual.textContent = g.icon;
+    box.replaceChildren(visual, g.tease);
+    if (++opened === CONFIG.gifts.length) $("toLetter").hidden = false;
+  };
+  $("gifts").append(box);
+});
+
+// 5. Letter
+$("toLetter").onclick = () => {
+  show("s5");
+  $("letterTitle").textContent = `Dear ${CONFIG.nickname},`;
+  $("letterBody").replaceChildren(...CONFIG.letter.map(t => {
+    const p = document.createElement("p");
+    p.textContent = t;
+    return p;
+  }));
+  $("sign").textContent = CONFIG.from;
+  setTimeout(boom, 1500);
+};
+
+// Floating hearts
+setInterval(() => {
+  const h = document.createElement("span");
+  h.textContent = "♥";
+  h.style.left = Math.random() * 95 + "vw";
+  h.style.fontSize = 12 + Math.random() * 18 + "px";
+  h.style.animationDuration = 7 + Math.random() * 6 + "s";
+  h.onanimationend = () => h.remove();
+  $("hearts").append(h);
+}, 900);

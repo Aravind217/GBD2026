@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <!-- EDIT THIS: browser tab title -->
+  <title>Something for you 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Your words go in script.js (top of the file) -->
+  <div id="hearts" aria-hidden="true"></div>
+  <button id="music" hidden>Pause music</button>
+  <audio id="song" src="music.mp3" loop preload="auto"></audio>
+
+  <main>
+    <section id="s1">
+      <h1 id="hello"></h1>
+      <button id="envelope" aria-label="Open the envelope"><span class="seal">♥</span></button>
+      <p>Tap the envelope</p>
+    </section>
+
+    <section id="s2" hidden>
+      <h2>There is a gift waiting</h2>
+      <p id="taunt">All you have to do is claim it.</p>
+      <button id="claim" class="btn">Claim your gift</button>
+    </section>
+
+    <section id="s3" hidden>
+      <p id="count"></p>
+      <h2 id="question"></h2>
+      <div id="answers"></div>
+      <p id="reaction" role="status"></p>
+    </section>
+
+    <section id="s4" hidden>
+      <h2>Unwrap them one by one</h2>
+      <div id="gifts"></div>
+      <button id="toLetter" class="btn" hidden>Read your letter</button>
+    </section>
+
+    <section id="s5" hidden>
+      <article class="letter">
+        <h2 id="letterTitle"></h2>
+        <div id="letterBody"></div>
+        <p id="sign"></p>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
