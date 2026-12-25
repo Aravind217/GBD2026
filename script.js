@@ -1,7 +1,7 @@
 // ========== EDIT THIS: everything personal is here ==========
 const CONFIG = {
   nickname: "Sunshine",
-  from: "Your favourite human",
+  from: "Yours lovingly, Mr. Aravind ❤️",
   quiz: [ // "correct" counts from 0 (0 = first answer)
     { q: "What's the most iconic moment of us being miles apart?", a: ["Our Movie Date", "Fighting Always", "Butchering Sleep cycle"], correct: 0,
       oops: "I think this is not" },
@@ -15,12 +15,16 @@ const CONFIG = {
     { icon: "✨", photo: "sb.png", tease: "Bought you soap flower Boquete. These soap flowers last about 2 to 3 years. I figured by the time they're gone, we won't have to do long distance anymore—we'll just be married. " },
     { icon: "🍰", photo: "ch.png", tease: "Can't really call it a birthday without chocolate, right? I got you a chocolate bouquet, it's just running a little late. Good news—now you officially get a 2-day birthday" }
   ],
-  letter: [ // one line in quotes = one paragraph
-    "Happy birthday. Replace this with a memory only the two of you know.",
-    "Then say one thing she does that you never want her to stop doing.",
-    "End with something you want to do together this year."
-  ]
-};
+
+letter: [
+  "Happy birthday to the person who never made me feel insecure. ❤️",
+  "I truly cherish each and every second of us being together. 🥰",
+  "I love how we can talk about literally anything and never run out of things to say. ❤️",
+  "I love how healthy we are together and how naturally everything comes to us. 🫶🏻",
+  "Sometimes I just wish I could hold you in my arms and have you right next to me. 🥺",
+  "I'm really glad it's you, and I'd choose you all over again. ❤️",
+  "Happy Birthday my love. 🎂😘"
+]
 // ============================================================
 
 const $ = id => document.getElementById(id);
