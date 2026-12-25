@@ -21,7 +21,7 @@ letter: [
   "I truly cherish each and every second of us being together. 🥰",
   "I love how we can talk about literally anything and never run out of things to say. ❤️",
   "I love how healthy we are together and how naturally everything comes to us. 🫶🏻",
-  "Sometimes I just wish I could hold you in my arms and have you right next to me. 🥺",
+  "Sometimes I just wish I could hold you in my arms and have you right next to me. 🫂",
   "I'm really glad it's you, and I'd choose you all over again. ❤️",
   "Happy Birthday my love. 🎂😘"
 ]
