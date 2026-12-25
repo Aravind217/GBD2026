@@ -3,17 +3,17 @@ const CONFIG = {
   nickname: "Sunshine",
   from: "Yours lovingly, Mr. Aravind ❤️",
   quiz: [ // "correct" counts from 0 (0 = first answer)
-    { q: "What's the most iconic moment of us being miles apart?", a: ["Our Movie Date", "Fighting Always", "Butchering Sleep cycle"], correct: 0,
-      oops: "I think this is not" },
+    { q: "What's the most iconic moment of us being miles apart?", a: ["Our Movie Date", "Always Fighting", "Butchering Our Sleep Cycles"], correct: 0,
+      oops: "I think not" },
     { q: "Once we finally meet in person, what is the chef's special on the menu I've been threatening you with?", a: ["Kothu Parotta", "Fried Frog Legs", "Chicken 65"], correct: 1,
-      oops: "hehe NO" },
-    { q: "Whos the yapper", a: ["Him", "Nobody", "Gangges, obviously"], correct: 2,
-      oops: "You know you are lying" }
+      oops: "Hehe, NO" },
+    { q: "Who's the yapper?", a: ["Him", "Nobody", "Gangges, obviously"], correct: 2,
+      oops: "You know you're lying" }
   ],
   gifts: [ // photo: "" shows the emoji. Or use a file name like "gift1.jpg"
-    { icon: "🎀", photo: "iem.png", tease: "Got you these IEMs because you actually care about music, not just playing it in the background. I wanted you to hear your favorite songs properly. Put them on and enjoy it." },
-    { icon: "✨", photo: "sb.png", tease: "Bought you soap flower Boquete. These soap flowers last about 2 to 3 years. I figured by the time they're gone, we won't have to do long distance anymore—we'll just be married. " },
-    { icon: "🍰", photo: "ch.png", tease: "Can't really call it a birthday without chocolate, right? I got you a chocolate bouquet, it's just running a little late. Good news—now you officially get a 2-day birthday" }
+    { icon: "🎀", photo: "iem.png", tease: "Got you these IEMs because you actually care about music, not just playing it in the background. I wanted you to hear your favorite songs properly. Put them on and enjoy." },
+    { icon: "✨", photo: "sb.png", tease: "Bought you a soap flower bouquet. These soap flowers last about 2 to 3 years. I figured by the time they're gone, we won't have to do long distance anymore—we'll just be married." },
+    { icon: "🍰", photo: "ch.png", tease: "Can't really call it a birthday without chocolate, right? I got you a chocolate bouquet, it's just running a little late. Good news—now you officially get a 2-day birthday." }
   ],
 
 letter: [
@@ -23,7 +23,7 @@ letter: [
   "I love how healthy we are together and how naturally everything comes to us. 🫶🏻",
   "Sometimes I just wish I could hold you in my arms and have you right next to me. 🫂",
   "I'm really glad it's you, and I'd choose you all over again. ❤️",
-  "Happy Birthday my love. 🎂😘"
+  "Happy birthday, my love. 🎂😘"
 ]
   };
 // ============================================================
@@ -47,10 +47,9 @@ $("envelope").onclick = () => {
   song.play().then(() => music.hidden = false).catch(() => {}); // no MP3 = no button
   setTimeout(() => show("s2"), 800);
 };
-music.onclick = () => {
-  if (song.paused) song.play(); else song.pause();
-  music.textContent = song.paused ? "Play music" : "Pause music";
-};
+const volume = $("volume");
+song.volume = volume.value;
+volume.oninput = () => song.volume = volume.value;
 
 // 2. Runaway button: dodges 5 times, then gives in
 const claim = $("claim");
@@ -107,15 +106,23 @@ CONFIG.gifts.forEach((g, i) => {
     box.classList.add("open");
     box.removeAttribute("aria-label");
     const visual = document.createElement(g.photo ? "img" : "b");
-    if (g.photo) { visual.src = g.photo; visual.alt = ""; } else visual.textContent = g.icon;
+    if (g.photo) {
+      visual.src = g.photo;
+      visual.alt = "";
+      visual.onerror = () => visual.replaceWith(g.icon);
+    } else visual.textContent = g.icon;
     box.replaceChildren(visual, g.tease);
-    if (++opened === CONFIG.gifts.length) $("toLetter").hidden = false;
+    if (++opened === CONFIG.gifts.length) setTimeout(() => {
+      $("bed").hidden = false;
+      $("bedBtn").focus();
+    }, 4000);
   };
   $("gifts").append(box);
 });
 
 // 5. Letter
-$("toLetter").onclick = () => {
+$("bedBtn").onclick = () => {
+  $("bed").hidden = true;
   show("s5");
   $("letterTitle").textContent = `Dear ${CONFIG.nickname},`;
   $("letterBody").replaceChildren(...CONFIG.letter.map(t => {
@@ -126,6 +133,31 @@ $("toLetter").onclick = () => {
   $("sign").textContent = CONFIG.from;
   setTimeout(boom, 1500);
 };
+
+// 6 to 8. Hearts meet, boarding pass, photo frame
+$("more").onclick = () => show("s6");
+$("toPass").onclick = () => {
+  $("passenger").textContent = CONFIG.nickname;
+  show("s7");
+};
+$("pass").onclick = () => {
+  $("pass").classList.add("done");
+  $("passHint").textContent = "Confirmed. No cancellations.";
+  $("toFrame").hidden = false;
+};
+$("toFrame").onclick = () => show("s8");
+
+// Heart burst on every tap
+document.addEventListener("pointerdown", e => {
+  [[-30, -40], [0, -55], [30, -40]].forEach(([x, y]) => {
+    const h = document.createElement("span");
+    h.className = "tap";
+    h.textContent = "♥";
+    h.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;--x:${x}px;--y:${y}px`;
+    document.body.append(h);
+    setTimeout(() => h.remove(), 800);
+  });
+});
 
 // Floating hearts
 setInterval(() => {

@@ -6,13 +6,13 @@
   <meta name="robots" content="noindex">
   <!-- EDIT THIS: browser tab title -->
   <title>Something for you 💌</title>
-  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <!-- Your words go in script.js (top of the file) -->
   <div id="hearts" aria-hidden="true"></div>
-  <button id="music" hidden>Pause music</button>
+  <label id="music" hidden>♫ <input id="volume" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Music volume"></label>
   <audio id="song" src="song.mp3" loop preload="auto"></audio>
 
   <main>
@@ -38,7 +38,6 @@
     <section id="s4" hidden>
       <h2>Unwrap them one by one</h2>
       <div id="gifts"></div>
-      <button id="toLetter" class="btn" hidden>Read your letter</button>
     </section>
 
     <section id="s5" hidden>
@@ -47,8 +46,47 @@
         <div id="letterBody"></div>
         <p id="sign"></p>
       </article>
+      <button id="more" class="btn">One more thing</button>
+    </section>
+
+    <section id="s6" hidden>
+      <h2>Not this far apart forever</h2>
+      <div class="meet">
+        <p class="pin left"><b>♥</b>Trichy</p>
+        <p class="pin right"><b>♥</b>Selangor</p>
+      </div>
+      <button id="toPass" class="btn">See your ticket</button>
+    </section>
+
+    <section id="s7" hidden>
+      <h2>Your boarding pass</h2>
+      <button id="pass" class="pass">
+        <span class="route"><span><b>TRZ</b>Trichy</span><span>✈</span><span><b>KUL</b>Selangor</span></span>
+        <span>Passenger: <strong id="passenger"></strong>. Admit two.</span>
+        <span>A meal together<br>A trip to Pangkor Island<br>One TIGHT HUG</span>
+        <span>Date: to be decided by us</span>
+        <span class="stamp">Confirmed</span>
+      </button>
+      <p id="passHint" role="status">Tap the ticket to confirm</p>
+      <button id="toFrame" class="btn" hidden>One last thing</button>
+    </section>
+
+    <section id="s8" hidden>
+      <figure class="polaroid">
+        <div aria-hidden="true"><span>♡</span><span>♡</span></div>
+        <figcaption>Reserved for our first photo</figcaption>
+      </figure>
+      <p>Next birthday, I want to be in the room.</p>
     </section>
   </main>
+
+  <div id="bed" role="dialog" aria-modal="true" aria-labelledby="bedText" hidden>
+    <div>
+      <h2 id="bedText">Check under your bed 👀</h2>
+      <p>Then come back, I’m not done with you yet.</p>
+      <button id="bedBtn" class="btn">Found it, show me the letter</button>
+    </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="script.js"></script>
