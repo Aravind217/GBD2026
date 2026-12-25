@@ -12,8 +12,8 @@ const CONFIG = {
   ],
   gifts: [ // photo: "" shows the emoji. Or use a file name like "gift1.jpg"
     { icon: "🎀", photo: "iem.png", tease: "Got you these IEMs because you actually care about music, not just playing it in the background. I wanted you to hear your favorite songs properly. Put them on and enjoy it." },
-    { icon: "✨", photo: "", tease: "It's small. Don't let that fool you." },
-    { icon: "🍰", photo: "", tease: "This one can't be wrapped. Keep your evening free." }
+    { icon: "✨", photo: "sb.png", tease: "Bought you soap flower Boquete. These soap flowers last about 2 to 3 years. I figured by the time they're gone, we won't have to do long distance anymore—we'll just be married. " },
+    { icon: "🍰", photo: "ch.png", tease: "Can't really call it a birthday without chocolate, right? I got you a chocolate bouquet, it's just running a little late. Good news—now you officially get a 2-day birthday" }
   ],
   letter: [ // one line in quotes = one paragraph
     "Happy birthday. Replace this with a memory only the two of you know.",
