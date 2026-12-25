@@ -25,6 +25,7 @@ letter: [
   "I'm really glad it's you, and I'd choose you all over again. ❤️",
   "Happy Birthday my love. 🎂😘"
 ]
+  };
 // ============================================================
 
 const $ = id => document.getElementById(id);
